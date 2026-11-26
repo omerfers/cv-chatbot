@@ -60,11 +60,14 @@ Grafana), use `PORT=3100 npm run dev` and open
 Add a key to `.env` to enable the real assistant:
 
 ```bash
-OPENAI_API_KEY=sk-...
-# optional:
-OPENAI_MODEL=gpt-4o-mini
-OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_API_KEY=...
+# Gemini example (free key from https://aistudio.google.com):
+OPENAI_MODEL=gemini-3.1-flash-lite
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 ```
+
+For OpenAI, use `OPENAI_MODEL=gpt-4o-mini` and
+`OPENAI_BASE_URL=https://api.openai.com/v1` instead.
 
 > `.env` is git-ignored. Never commit API keys.
 
@@ -192,8 +195,8 @@ tests and a Docker build on every push to `main` and on pull requests.
 | `NODE_VERSION` | No | `22.12.0` | Node version used by Render (set in `render.yaml`) |
 | `NODE_ENV` | Recommended | — | Enables production caching; hides error details |
 | `OPENAI_API_KEY` | No | — | Enables real LLM replies |
-| `OPENAI_MODEL` | No | `gpt-4o-mini` | Model name |
-| `OPENAI_BASE_URL` | No | `https://api.openai.com/v1` | Any OpenAI-compatible endpoint |
+| `OPENAI_MODEL` | No | `gemini-3.1-flash-lite` | Model name |
+| `OPENAI_BASE_URL` | No | Gemini OpenAI-compatible URL | Any OpenAI-compatible endpoint |
 | `RENDER_GIT_COMMIT` | Auto on Render | — | Short commit shown by `/healthz` |
 
 ## Assignment checklist
