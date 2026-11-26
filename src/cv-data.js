@@ -10,7 +10,7 @@ export const cv = {
     { label: "LinkedIn", url: "https://linkedin.com/in/yourusername" },
   ],
   summary:
-    "I am a management information systems student who enjoys turning ideas into clean, reliable web products. I work mostly with TypeScript, React and Node.js, and I care about the small details that make an interface feel effortless.",
+    "I am a management information systems student who enjoys turning ideas into clean, reliable products. I like building local-first tools that work offline, adapt across web, desktop and mobile, and keep the interface out of the way.",
 
   experience: [
     {
@@ -54,20 +54,39 @@ export const cv = {
 
   skills: [
     {
-      group: "Languages",
-      items: ["JavaScript", "TypeScript", "Python", "SQL"],
-    },
-    {
       group: "Frontend",
-      items: ["React", "HTML", "CSS", "Tailwind CSS"],
+      items: ["React", "Next.js", "Tailwind CSS", "Accessible UI"],
     },
     {
-      group: "Backend",
-      items: ["Node.js", "Express", "REST APIs", "Deno"],
+      group: "Local-first",
+      items: [
+        "IndexedDB",
+        "Offline persistence",
+        "EPUB / PDF rendering",
+        "Full-text search",
+        "Annotations",
+      ],
     },
     {
-      group: "Tools & DevOps",
-      items: ["Git", "GitHub Actions", "Docker", "Render", "Linux"],
+      group: "Platforms",
+      items: ["Electron", "Capacitor", "PWA", "Android packaging"],
+    },
+    {
+      group: "Integrations",
+      items: [
+        "REST APIs",
+        "Translation services",
+        "Dictionary APIs",
+        "Audio previews",
+      ],
+    },
+    {
+      group: "DevOps",
+      items: ["Docker", "GitHub Actions", "Shell scripting", "Git"],
+    },
+    {
+      group: "Visualization",
+      items: ["Grafana panel plugins", "Grafana data sources", "Dashboards"],
     },
   ],
 

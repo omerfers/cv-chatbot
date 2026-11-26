@@ -64,7 +64,8 @@ test("POST /api/chat answers in demo mode without an API key", async () => {
 
   const body = await response.json();
   assert.equal(body.source, "demo");
-  assert.match(body.reply, /JavaScript/);
+  assert.match(body.reply, /React/);
+  assert.match(body.reply, /Grafana/);
 });
 
 test("POST /api/chat rejects an empty message list", async () => {

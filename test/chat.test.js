@@ -18,8 +18,9 @@ test("demo reply answers a contact question from the CV", () => {
 
 test("demo reply answers a skills question", () => {
   const reply = demoReply("What is your tech stack?", cv);
-  assert.match(reply, /JavaScript/);
+  assert.match(reply, /React/);
   assert.match(reply, /Docker/);
+  assert.match(reply, /Grafana/);
 });
 
 test("demo reply has a fallback for unknown questions", () => {
