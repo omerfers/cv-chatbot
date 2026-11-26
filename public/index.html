@@ -1,0 +1,167 @@
+<!doctype html>
+<!--
+  Do not edit CV text in this file: app.js replaces these placeholders with
+  data from /api/cv. Edit src/cv-data.js instead.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ömer Faruk Ersakay — CV</title>
+    <meta
+      name="description"
+      content="CV of Ömer Faruk Ersakay, management information systems student. Includes an AI assistant that answers questions about the CV."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="page">
+      <header class="hero">
+        <div class="hero-bar">
+          <div class="monogram" id="monogram" aria-hidden="true">ÖFE</div>
+          <p class="availability" id="availability">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Open to opportunities
+          </p>
+        </div>
+
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h1 id="name">Ömer Faruk Ersakay</h1>
+        <p class="role" id="title">Management Information Systems Student</p>
+        <p class="summary" id="summary">
+          Loading the CV. If this message stays visible, make sure JavaScript
+          is enabled and the server is running.
+        </p>
+        <div class="contact" id="contact" aria-label="Contact links"></div>
+      </header>
+
+      <main class="layout" id="main">
+        <div class="main-column">
+          <section aria-labelledby="experience-heading">
+            <div class="section-head">
+              <span aria-hidden="true">01</span>
+              <h2 id="experience-heading">Experience</h2>
+            </div>
+            <div class="stack" id="experience-list"></div>
+          </section>
+
+          <section aria-labelledby="projects-heading">
+            <div class="section-head">
+              <span aria-hidden="true">02</span>
+              <h2 id="projects-heading">Selected Projects</h2>
+            </div>
+            <div class="stack" id="projects-list"></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section aria-labelledby="skills-heading">
+            <div class="section-head">
+              <span aria-hidden="true">03</span>
+              <h2 id="skills-heading">Skills</h2>
+            </div>
+            <div class="skill-groups" id="skills-list"></div>
+          </section>
+
+          <section aria-labelledby="education-heading">
+            <div class="section-head">
+              <span aria-hidden="true">04</span>
+              <h2 id="education-heading">Education</h2>
+            </div>
+            <div class="stack" id="education-list"></div>
+          </section>
+
+          <section aria-labelledby="languages-heading">
+            <div class="section-head">
+              <span aria-hidden="true">05</span>
+              <h2 id="languages-heading">Languages</h2>
+            </div>
+            <ul class="language-list" id="languages-list"></ul>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Built with Node.js, Express and a small dose of AI. Deployed on
+          <a href="https://render.com" target="_blank" rel="noreferrer">Render</a>.
+        </p>
+        <p class="footer-note">
+          The assistant answers from this CV only. No data is stored.
+        </p>
+      </footer>
+    </div>
+
+    <button
+      class="chat-toggle"
+      id="chat-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="chat-panel"
+    >
+      <span class="chat-toggle-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.1 9.1 0 0 1-3.8-.8L3 21l1.9-4.9A8.4 8.4 0 1 1 21 11.5Z" />
+        </svg>
+      </span>
+      <span>Ask the CV</span>
+    </button>
+
+    <section
+      class="chat-panel"
+      id="chat-panel"
+      aria-label="CV assistant"
+      aria-hidden="true"
+      inert
+    >
+      <header class="chat-header">
+        <div class="chat-avatar" aria-hidden="true">CV</div>
+        <div class="chat-heading">
+          <h2>Ask the CV</h2>
+          <p><span class="status-dot" aria-hidden="true"></span> Answers from this page</p>
+        </div>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+      <div class="chat-suggestions" id="chat-suggestions" aria-label="Suggested questions"></div>
+
+      <form class="chat-form" id="chat-form">
+        <label class="visually-hidden" for="chat-input">Ask a question about the CV</label>
+        <input
+          id="chat-input"
+          name="message"
+          type="text"
+          placeholder="Ask about experience, projects…"
+          autocomplete="off"
+          maxlength="1000"
+        />
+        <button type="submit" id="chat-send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12l16-8-6 16-2.5-6L4 12Z" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="chat-footnote">
+        Generated from this page only · <span id="chat-mode">demo mode</span>
+      </p>
+    </section>
+
+    <noscript>
+      <p class="noscript">
+        This page needs JavaScript to render the CV and power the chatbot.
+      </p>
+    </noscript>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
