@@ -62,7 +62,6 @@ export const cv = {
       items: [
         "IndexedDB",
         "Offline persistence",
-        "EPUB / PDF rendering",
         "Full-text search",
         "Annotations",
       ],
