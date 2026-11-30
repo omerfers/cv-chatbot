@@ -1,8 +1,12 @@
-# CV + Chatbot — Render DevOps Assignment
+# CV + Chatbot — MIS 251 DevOps Assignment
 
-A working starter for the assignment: a responsive CV webpage with an AI
-assistant that answers questions about the CV, built to be deployed on
-[Render](https://render.com).
+> **Course:** MIS 251 — DevOps
+> **Assignment:** Render-Based DevOps Assignment
+> **Deadline:** December 3, 2026
+
+A responsive CV webpage with an AI assistant that answers questions about the
+CV, built to be deployed on [Render](https://render.com). This repository is my
+submission for the MIS 251 DevOps assignment.
 
 The page uses a single CV data file, so the webpage and the chatbot always
 agree. It runs in **demo mode** without an API key, and switches to real
