@@ -8,6 +8,8 @@ A responsive CV webpage with an AI assistant that answers questions about the
 CV, built to be deployed on [Render](https://render.com). This repository is my
 submission for the MIS 251 DevOps assignment.
 
+**Live:** <https://cv-chatbot-74y4.onrender.com>
+
 The page uses a single CV data file, so the webpage and the chatbot always
 agree. It runs in **demo mode** without an API key, and switches to real
 LLM answers as soon as `OPENAI_API_KEY` is configured.

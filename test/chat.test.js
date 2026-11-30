@@ -23,6 +23,17 @@ test("demo reply answers a skills question", () => {
   assert.match(reply, /Grafana/);
 });
 
+test("demo reply handles an empty experience list", () => {
+  const reply = demoReply("What is your experience?", cv);
+  assert.match(reply, /No work experience/);
+});
+
+test("demo reply handles sparse education details", () => {
+  const reply = demoReply("Where did you study?", cv);
+  assert.match(reply, /Management Information Systems/);
+  assert.doesNotMatch(reply, /undefined/);
+});
+
 test("demo reply has a fallback for unknown questions", () => {
   const reply = demoReply("What is your favourite planet?", cv);
   assert.match(reply, /can answer questions about/);

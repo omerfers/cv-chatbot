@@ -55,19 +55,22 @@ export function demoReply(message, data = cv) {
   }
 
   if (/\b(experience|work|job|intern|internship|career|company)\b/.test(text)) {
+    if (!data.experience.length) return "No work experience is listed on this CV yet.";
     return data.experience
       .map(
         (item) =>
-          `• ${item.role} at ${item.company} (${item.period})\n  ${item.bullets[0] ?? ""}`,
+          `• ${item.role} at ${item.company} (${item.period})\n  ${item.bullets?.[0] ?? ""}`,
       )
       .join("\n");
   }
 
   if (/\b(education|study|studied|university|school|degree|gpa|course)\b/.test(text)) {
+    if (!data.education.length) return "No education details are listed on this CV yet.";
     return data.education
-      .map(
-        (item) =>
-          `${item.degree}, ${item.school} (${item.period}). ${item.detail}. Relevant courses: ${item.courses}.`,
+      .map((item) =>
+        [item.degree, item.school, item.period, item.detail, item.courses]
+          .filter(Boolean)
+          .join(" · "),
       )
       .join("\n");
   }
