@@ -11,15 +11,7 @@ export const cv = {
 
   experience: [],
 
-  projects: [
-    {
-      name: "CV Chatbot",
-      description:
-        "A CV website with an AI assistant that answers questions using only the CV content. Built with Node.js and Express, deployed on Render with a health check and CI.",
-      tags: ["Node.js", "Express", "Render", "GitHub Actions"],
-      link: "https://github.com/omerfers/cv-chatbot",
-    },
-  ],
+  projects: [],
 
   skills: [
     {
@@ -61,9 +53,9 @@ export const cv = {
   education: [
     {
       degree: "Management Information Systems",
-      school: "",
-      period: "",
-      detail: "",
+      school: "Boğaziçi University",
+      period: "2024 — 2028 (expected)",
+      detail: "GPA 3.20 / 4.00",
       courses: "",
     },
   ],
@@ -79,10 +71,10 @@ export const cv = {
    */
   chat: {
     greeting:
-      "Hi! I'm the assistant for this CV. Ask me about skills, the project or how to get in touch.",
+      "Hi! I'm the assistant for this CV. Ask me about skills, education or how to get in touch.",
     suggestions: [
       "What are your skills?",
-      "What is this project?",
+      "Where do you study?",
       "How can I contact you?",
     ],
   },

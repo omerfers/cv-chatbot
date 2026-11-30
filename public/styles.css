@@ -173,10 +173,10 @@ input {
 
 h1 {
   font-family: var(--display);
-  font-size: clamp(3.4rem, 9.4vw, 7.2rem);
+  font-size: clamp(2.7rem, 6.6vw, 4.9rem);
   font-weight: 500;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .role {
@@ -254,6 +254,14 @@ a.contact-chip--primary:hover {
   padding: 58px 0 72px;
 }
 
+.layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.layout--single .side-column {
+  max-width: 760px;
+}
+
 .main-column > section + section,
 .side-column > section + section {
   margin-top: 54px;
@@ -266,13 +274,6 @@ a.contact-chip--primary:hover {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line-strong);
   margin-bottom: 28px;
-}
-
-.section-head span {
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
 }
 
 .section-head h2 {

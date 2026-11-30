@@ -56,13 +56,26 @@ function toggleSection(listSelector, hasContent) {
   if (section) section.hidden = !hasContent;
 }
 
-function renumberSections() {
-  let number = 1;
-  for (const label of document.querySelectorAll(".section-head > span")) {
-    const section = label.closest("section");
-    if (!section || section.hidden) continue;
-    label.textContent = String(number).padStart(2, "0");
-    number += 1;
+function hasVisibleSection(column) {
+  return Boolean(
+    column &&
+      Array.from(column.querySelectorAll(":scope > section")).some(
+        (section) => !section.hidden,
+      ),
+  );
+}
+
+function adjustLayout() {
+  const main = $(".main-column");
+  const side = $(".side-column");
+  const layout = $(".layout");
+  const mainVisible = hasVisibleSection(main);
+  const sideVisible = hasVisibleSection(side);
+
+  if (main) main.hidden = !mainVisible;
+  if (side) side.hidden = !sideVisible;
+  if (layout) {
+    layout.classList.toggle("layout--single", sideVisible && !mainVisible);
   }
 }
 
@@ -213,7 +226,7 @@ function renderCv(cv) {
   toggleSection("#skills-list", cv.skills.length > 0);
   toggleSection("#education-list", cv.education.length > 0);
   toggleSection("#languages-list", cv.languages.length > 0);
-  renumberSections();
+  adjustLayout();
 }
 
 /* ------------------------------------------------------------------ */

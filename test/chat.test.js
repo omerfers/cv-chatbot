@@ -31,7 +31,13 @@ test("demo reply handles an empty experience list", () => {
 test("demo reply handles sparse education details", () => {
   const reply = demoReply("Where did you study?", cv);
   assert.match(reply, /Management Information Systems/);
+  assert.match(reply, /Boğaziçi University/);
   assert.doesNotMatch(reply, /undefined/);
+});
+
+test("demo reply handles an empty project list", () => {
+  const reply = demoReply("What projects have you built?", cv);
+  assert.match(reply, /No projects/);
 });
 
 test("demo reply has a fallback for unknown questions", () => {

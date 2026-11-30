@@ -49,6 +49,7 @@ export function demoReply(message, data = cv) {
   }
 
   if (/\b(project|projects|portfolio|built|build)\b/.test(text)) {
+    if (!data.projects.length) return "No projects are listed on this CV yet.";
     return data.projects
       .map((project) => `• ${project.name} — ${project.description}`)
       .join("\n");
