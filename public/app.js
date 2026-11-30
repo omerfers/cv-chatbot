@@ -50,6 +50,22 @@ function initials(name) {
     .join("");
 }
 
+function toggleSection(listSelector, hasContent) {
+  const list = $(listSelector);
+  const section = list?.closest("section");
+  if (section) section.hidden = !hasContent;
+}
+
+function renumberSections() {
+  let number = 1;
+  for (const label of document.querySelectorAll(".section-head > span")) {
+    const section = label.closest("section");
+    if (!section || section.hidden) continue;
+    label.textContent = String(number).padStart(2, "0");
+    number += 1;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Render the CV from /api/cv                                          */
 /* ------------------------------------------------------------------ */
@@ -171,8 +187,10 @@ function renderCv(cv) {
         "article",
         { class: "edu" },
         h("h3", { class: "entry-role", text: item.degree }),
-        h("p", { class: "entry-org", text: item.school }),
-        h("p", { class: "entry-period entry-period--inline", text: item.period }),
+        item.school ? h("p", { class: "entry-org", text: item.school }) : null,
+        item.period
+          ? h("p", { class: "entry-period entry-period--inline", text: item.period })
+          : null,
         item.detail ? h("p", { class: "muted", text: item.detail }) : null,
         item.courses ? h("p", { class: "coursework", text: item.courses }) : null,
       ),
@@ -189,6 +207,13 @@ function renderCv(cv) {
       ),
     ),
   );
+
+  toggleSection("#experience-list", cv.experience.length > 0);
+  toggleSection("#projects-list", cv.projects.length > 0);
+  toggleSection("#skills-list", cv.skills.length > 0);
+  toggleSection("#education-list", cv.education.length > 0);
+  toggleSection("#languages-list", cv.languages.length > 0);
+  renumberSections();
 }
 
 /* ------------------------------------------------------------------ */

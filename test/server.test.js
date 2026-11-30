@@ -37,7 +37,8 @@ test("GET /api/cv returns the CV data", async () => {
 
   const body = await response.json();
   assert.equal(typeof body.name, "string");
-  assert.ok(body.experience.length > 0);
+  assert.ok(Array.isArray(body.experience));
+  assert.ok(body.projects.length > 0);
   assert.ok(body.chat.suggestions.length > 0);
 });
 
