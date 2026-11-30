@@ -131,9 +131,9 @@ app.post("/api/chat", async (req, res, next) => {
 
 app.use(
   express.static(publicDir, {
-    maxAge: isProduction ? "1h" : 0,
+    maxAge: 0,
     setHeaders(res, filePath) {
-      if (filePath.endsWith(".html")) {
+      if (/\.(html|js|css)$/.test(filePath)) {
         res.setHeader("Cache-Control", "no-cache");
       }
     },
